@@ -29,7 +29,10 @@ return {
         },
         filesystem = {
             bind_to_cwd = true,
-            filtered_items = {},
+            filtered_items = {
+                hide_dotfiles = false,
+                hide_gitignored = false,
+            },
             follow_current_file = {
                 enabled = false, -- This will find and focus the file in the active buffer every time
             },

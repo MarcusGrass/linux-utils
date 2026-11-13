@@ -41,6 +41,7 @@ alias steam='flatpak run com.valvesoftware.Steam'
 alias git_reset_main='git fetch origin && git reset --hard origin/main'
 alias git_rebase_main='git fetch origin && git rebase -i origin/main'
 alias git_merge_ff='git merge --ff-only'
+alias ollama='doas /usr/local/sbin/ollama-container'
 
 # Set up fzf completions
 eval "$(fzf --bash)"

@@ -3,4 +3,4 @@
 *.iml
 .config/nvim/plugged/
 *.spl
-
+*.env
