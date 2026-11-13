@@ -1,5 +1,6 @@
 return {
     "petertriho/nvim-scrollbar",
+    branch = "v1",
     opts = {
         show = true,
         handlers = {

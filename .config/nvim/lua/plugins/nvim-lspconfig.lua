@@ -1,33 +1,29 @@
 -- Lsp
 return {
     "neovim/nvim-lspconfig",
+    dependencies = { "saghen/blink.cmp", "ranjithshegde/ccls.nvim" },
     config = function()
-        local slf = require("lspconfig")
-        local on_attach = require("util.lsp_attach").lsp_do_attach
-        local status = require("lsp-status")
-        status.register_progress()
-        local lsp_on_attach = function(client, bufnr)
-            on_attach(client, bufnr)
-            status.on_attach(client, bufnr)
-        end
-        local status_capabilities = status.capabilities
-        local all_capabilities = require("blink.cmp").get_lsp_capabilities(status_capabilities)
-        slf.harper_ls.setup({
+        local lsp_on_attach = require("util.lsp_attach").lsp_do_attach
+        local all_capabilities = require("blink.cmp").get_lsp_capabilities()
+        vim.lsp.config("harper_ls", {
+            capabilities = all_capabilities,
             on_attach = lsp_on_attach,
             settings = {
                 ["harper-ls"] = {
-                    userDictPath = "~/.config/nvim/spell/harper",
+                    userDictPath = vim.fn.stdpath("config") .. "/spell/harper",
                 },
             },
         })
-        slf.gopls.setup({
+        vim.lsp.config("gopls", {
+            capabilities = all_capabilities,
             on_attach = lsp_on_attach,
         })
-        slf.lua_ls.setup({
+        vim.lsp.config("lua_ls", {
             capabilities = all_capabilities,
             on_init = function(client)
-                local path = client.workspace_folders[1].name
-                if vim.loop.fs_stat(path .. "/.luarc.json") or vim.loop.fs_stat(path .. "/.luarc.jsonc") then
+                local workspace = client.workspace_folders and client.workspace_folders[1]
+                local path = workspace and workspace.name
+                if path and (vim.uv.fs_stat(path .. "/.luarc.json") or vim.uv.fs_stat(path .. "/.luarc.jsonc")) then
                     return
                 end
 
@@ -59,27 +55,22 @@ return {
                 Lua = {},
             },
         })
-        slf.pylsp.setup({
+        vim.lsp.config("pylsp", {
             capabilities = all_capabilities,
             on_attach = lsp_on_attach,
         })
-        require("ccls").setup({
-            lsp = {
-                server = {
-                    capabilities = all_capabilities,
-                    name = "ccls",
-                    cmd = { "/usr/bin/ccls" },
-                    init_options = {
-                        cache = {
-                            directory = vim.fs.normalize("~/.cache/ccls/"),
-                        },
-                    },
-                    root_dir = vim.fs.dirname(vim.fs.find({ "compile_commands.json", ".git" }, { upward = true })[1]), -- or some other function that returns a string
-                    on_attach = lsp_on_attach,
-                    --capabilities = my_caps_table_or_func
+        vim.lsp.config("ccls", {
+            capabilities = all_capabilities,
+            cmd = { "ccls" },
+            init_options = {
+                cache = {
+                    directory = vim.fs.normalize("~/.cache/ccls/"),
                 },
             },
+            root_markers = { "compile_commands.json", "compile_flags.txt", ".ccls", ".git" },
+            on_attach = lsp_on_attach,
         })
+        vim.lsp.enable({ "harper_ls", "gopls", "lua_ls", "pylsp", "ccls" })
         vim.g.rustaceanvim = {
             tools = {
                 enable_clippy = true,
@@ -89,10 +80,10 @@ return {
             },
             server = {
                 auto_attach = true,
+                capabilities = all_capabilities,
                 on_attach = lsp_on_attach,
                 default_settings = {
                     ["rust-analyzer"] = {
-                        capabilities = all_capabilities,
                         -- enable clippy on save
                         checkOnSave = true,
                         inlayHints = {

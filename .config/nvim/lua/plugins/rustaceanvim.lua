@@ -1,10 +1,9 @@
 -- Rust configuration
 return {
     "mrcjkb/rustaceanvim",
-    version = "^4",
+    version = "^7",
     lazy = false,
     dependencies = {
         "neovim/nvim-lspconfig",
-        "nvim-lua/lsp-status.nvim",
     },
 }
