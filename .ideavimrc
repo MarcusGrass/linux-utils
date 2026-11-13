@@ -87,3 +87,7 @@ let g:NERDTreeMapOpenVSplit = "<C-ENTER>"
 set commentary
 
 " Experimental
+" Vim for the whole IDE (is the pitch)
+set VimEverywhere
+set inccommand=nosplit
+
