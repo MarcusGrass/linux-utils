@@ -16,3 +16,20 @@ bindings = [
 import = [
     "~/.config/alacritty/catppuccin-mocha.toml"
 ]
+
+# Needs to be re-added because adding the lower one clobbers alacritty's default
+[[hints.enabled]]
+command = "xdg-open"
+hyperlinks = true
+post_processing = true
+mouse.enabled = true
+binding = { key = "O", mods = "Control|Shift" }
+regex = '(ipfs:|ipns:|magnet:|mailto:|gemini://|gopher://|https://|http://|news:|file:|git://|ssh:|ftp://)[^\u0000-\u001F\u007F-\u009F<>"\s{-}\^⟨⟩`\\]+'
+
+[[hints.enabled]]
+command = { program = "/home/gramar/.local/bin/launch-rustrover.sh", args = ["/home/gramar/.local/bin/rustrover"] }
+hyperlinks = false
+post_processing = false
+mouse = { enabled = true, mods = "Shift" }
+# Unholy regex that an LLM cooked up
+regex = 'File[[:blank:]]+"([^"]+)",[[:blank:]]+line[[:blank:]]+([0-9]+)|([[:alnum:]_./~+-]+)(:[0-9]+(:[0-9]+)?(-[0-9]+(:[0-9]+)?)?|#L[0-9]+(-L?[0-9]+)?|\([0-9]+(,[[:blank:]]*[0-9]+)?\))|([[:alnum:]_.~+-]*/)+[[:alnum:]_.+-]+|[[:alnum:]_.+-]+\.[[:alnum:]_+-]+'
