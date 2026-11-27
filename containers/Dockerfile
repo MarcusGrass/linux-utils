@@ -1,9 +1,10 @@
 FROM debian:trixie-slim
 
-RUN apt-get update && \
+RUN export DEBIAN_FRONTEND=noninteractive && \
+    apt-get update && \
     apt-get upgrade -y && \
     apt-get install -y ca-certificates curl build-essential jq tar \
-    golang-go less netcat-openbsd ripgrep git && \
+    golang-go less netcat-openbsd ripgrep git fzf neovim && \
     rm -rf /var/lib/apt/lists/*
 
 ARG USER_UID=1000
